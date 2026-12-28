@@ -1,0 +1,6 @@
+# Append once to the lab cluster's pg_hba.conf, after verifying existing rule order.
+# Logical replication and backup use the actual database name. SCRAM authentication.
+host catteam catteam_repl,catteam_backup 10.0.3.0/24 scram-sha-256
+host catteam catteam_repl,catteam_backup 10.0.4.0/24 scram-sha-256
+host catteam catteam_repl,catteam_backup 10.0.5.0/24 scram-sha-256
+host catteam catteam_repl,catteam_backup 10.0.6.0/24 scram-sha-256
