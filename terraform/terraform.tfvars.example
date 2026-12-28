@@ -1,0 +1,32 @@
+# 사용법: 이 파일을 terraform.tfvars로 복사하고 "바꾸기"라고 적힌 값을 자기 값으로 바꾼다
+#   cp terraform.tfvars.example terraform.tfvars
+# 아래 값은 모두 가짜다. 진짜 값을 넣은 terraform.tfvars는 GitHub에 올리지 않는다
+
+aws_region    = "ap-northeast-2"
+instance_type = "t3.micro"
+
+# 바꾸기: Tailscale 관리 콘솔 → Settings → Keys에서 발급 (중계 서버가 2대라 Reusable로)
+tailscale_auth_key = "REPLACE_WITH_TAILSCALE_AUTH_KEY"
+
+# 바꾸기: RDS 관리자(dbadmin) 비밀번호. 영문과 숫자로 8자 이상
+db_password = "REPLACE_WITH_ADMIN_PASSWORD"
+
+# 바꾸기: app/setup_app.sh로 만든 AMI의 ID (자기 AWS 계정, 서울 리전)
+app_ami_id = "ami-REPLACE_WITH_YOUR_AMI_ID"
+
+# 바꾸기: 앱 계정(appuser) 비밀번호. 영문과 숫자로, db_password와 다르게
+app_db_password = "REPLACE_WITH_APP_PASSWORD"
+
+# 바꾸기: 백업 실패와 중계 전환 알림을 받을 메일
+alert_email = "you@example.com"
+
+# 이관 전에는 onprem(사내 DB를 백업), 이관 후에는 rds
+backup_source = "onprem"
+
+# 바꾸기: 사내 DB의 주소, DB 이름, 백업용 읽기 계정
+onprem_db = {
+  host = "172.16.10.20"
+  name = "mydb"
+  user = "backup_user"
+}
+onprem_db_password = "REPLACE_WITH_ONPREM_PASSWORD"
